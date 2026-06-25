@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sacred Hindu Sculptures</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f4f4f4;
+    color:#333;
+    line-height:1.8;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:white;
+    padding:20px;
+}
+
+.header{
+    text-align:center;
+    padding:20px;
+    background:#8B4513;
+    color:white;
+}
+
+img{
+    width:100%;
+    max-width:800px;
+    display:block;
+    margin:20px auto;
+    border-radius:10px;
+}
+
+.language-box{
+    text-align:right;
+    margin:20px 0;
+}
+
+select{
+    padding:8px;
+    font-size:16px;
+}
+
+h2{
+    color:#8B4513;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+    background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1 id="title">Sacred Hindu Sculptures</h1>
+    <p id="subtitle">Symbols of Devotion, Artistry and Cultural Heritage</p>
+</div>
+
+<div class="container">
+
+<div class="language-box">
+    <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="hi">हिन्दी</option>
+    </select>
+</div>
+
+<!-- Photo -->
+<img src="sculpture.jpg" alt="Sacred Hindu Sculptures">
+
+<div id="content"></div>
+
+</div>
+
+<div class="footer">
+    © Shreesthal Museum | Siddhpur
+</div>
+
+<script>
+
+const translations = {
+
+en: `
+<h2>Introduction</h2>
+<p>
+This exhibit presents two magnificent Hindu sculptures representing India's rich spiritual, artistic, and cultural heritage. These masterpieces reflect the exceptional skill of ancient craftsmen and the deep devotion that inspired temple art.
+</p>
+
+<h2>Left Sculpture – Standing Vishnu Form</h2>
+<p>
+The dark stone sculpture is believed to represent Lord Vishnu, the Preserver in Hindu tradition. The deity is adorned with an elaborate crown, ornaments, and attendant figures, reflecting divine majesty and artistic excellence.
+</p>
+
+<h2>Right Sculpture – Multi-Armed Divine Figure</h2>
+<p>
+The white stone sculpture portrays a multi-armed deity. Multiple arms symbolize divine power, protection, and the ability to perform numerous cosmic functions simultaneously.
+</p>
+
+<h2>Historical Significance</h2>
+<p>
+These sculptures provide valuable insight into ancient Indian religious beliefs, temple traditions, artistic styles, and cultural practices. They are important examples of India's sculptural heritage.
+</p>
+
+<h2>Museum Importance</h2>
+<p>
+Preserved within the museum, these artifacts help visitors understand the artistic brilliance and spiritual traditions of ancient India.
+</p>
+`,
+
+gu: `
+<h2>પરિચય</h2>
+<p>
+આ પ્રદર્શન બે ભવ્ય હિંદુ શિલ્પોને રજૂ કરે છે, જે ભારતની સમૃદ્ધ આધ્યાત્મિક, કલાત્મક અને સાંસ્કૃતિક પરંપરાઓનું પ્રતિનિધિત્વ કરે છે. આ કૃતિઓ પ્રાચીન શિલ્પકારોની અદભૂત કળા અને ધાર્મિક ભક્તિનું ઉત્તમ ઉદાહરણ છે.
+</p>
+
+<h2>ડાબી બાજુનું શિલ્પ – ભગવાન વિષ્ણુ</h2>
+<p>
+કાળા પથ્થરમાં બનેલું આ શિલ્પ ભગવાન વિષ્ણુનું હોવાનું માનવામાં આવે છે. સુંદર મુગટ, આભૂષણો અને આસપાસની સહાયક આકૃતિઓ દેવતાની મહિમા અને દિવ્યતાને દર્શાવે છે.
+</p>
+
+<h2>જમણી બાજુનું શિલ્પ – બહુહસ્ત દેવતા</h2>
+<p>
+સફેદ પથ્થરમાં બનેલું આ શિલ્પ બહુહસ્ત દેવતાને દર્શાવે છે. અનેક હાથ દૈવી શક્તિ, રક્ષણ અને અનેક કાર્યો કરવાની ક્ષમતાનું પ્રતિક માનવામાં આવે છે.
+</p>
+
+<h2>ઐતિહાસિક મહત્વ</h2>
+<p>
+આ શિલ્પો પ્રાચીન ભારતની ધાર્મિક માન્યતાઓ, મંદિર પરંપરાઓ, કળા અને સાંસ્કૃતિક જીવન વિશે મહત્વપૂર્ણ માહિતી પ્રદાન કરે છે. તેઓ ભારતીય શિલ્પકળાના અમૂલ્ય વારસાનું પ્રતિનિધિત્વ કરે છે.
+</p>
+
+<h2>સંગ્રહાલયમાં મહત્વ</h2>
+<p>
+આ શિલ્પો સંગ્રહાલયમાં સુરક્ષિત રાખવામાં આવ્યા છે જેથી મુલાકાતીઓ ભારતની સમૃદ્ધ સાંસ્કૃતિક અને આધ્યાત્મિક પરંપરાને નજીકથી જાણી શકે.
+</p>
+`,
+
+hi: `
+<h2>परिचय</h2>
+<p>
+यह प्रदर्शनी दो भव्य हिन्दू मूर्तियों को प्रस्तुत करती है जो भारत की समृद्ध आध्यात्मिक, कलात्मक और सांस्कृतिक विरासत का प्रतिनिधित्व करती हैं। ये मूर्तियां प्राचीन शिल्पकारों की उत्कृष्ट कला और गहरी धार्मिक आस्था को दर्शाती हैं।
+</p>
+
+<h2>बाईं ओर की मूर्ति – भगवान विष्णु</h2>
+<p>
+काले पत्थर से निर्मित यह मूर्ति भगवान विष्णु का स्वरूप मानी जाती है। सुंदर मुकुट, आभूषण तथा सहायक आकृतियां इसकी दिव्यता और कलात्मक उत्कृष्टता को दर्शाती हैं।
+</p>
+
+<h2>दाईं ओर की मूर्ति – बहु-भुजा देवता</h2>
+<p>
+सफेद पत्थर से निर्मित यह मूर्ति बहु-भुजा देवता को प्रदर्शित करती है। अनेक भुजाएं दिव्य शक्ति, संरक्षण तथा अनेक कार्यों को एक साथ करने की क्षमता का प्रतीक हैं।
+</p>
+
+<h2>ऐतिहासिक महत्व</h2>
+<p>
+ये मूर्तियां प्राचीन भारतीय धार्मिक परंपराओं, मंदिर संस्कृति, कला शैली तथा सामाजिक जीवन की महत्वपूर्ण जानकारी प्रदान करती हैं।
+</p>
+
+<h2>संग्रहालय में महत्व</h2>
+<p>
+संग्रहालय में संरक्षित ये कलाकृतियां आगंतुकों को भारत की समृद्ध सांस्कृतिक और आध्यात्मिक विरासत को समझने का अवसर प्रदान करती हैं।
+</p>
+`
+};
+
+function changeLanguage(){
+    let lang = document.getElementById("language").value;
+    document.getElementById("content").innerHTML = translations[lang];
+}
+
+changeLanguage();
+
+</script>
+
+</body>
+</html>
